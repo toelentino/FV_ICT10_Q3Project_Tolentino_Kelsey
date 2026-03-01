@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Intramurals - Create Account</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <nav class="nav">
+    <a href="index.html" class="signup-link active">Sign Up</a>
+    <a href="team-checker.html" class="team-link">Team Checker</a>
+    <a href="players.html" class="players-link">Players</a>
+  </nav>
+
+  <main class="container">
+    <div class="card">
+      <h1>Create Account</h1>
+      <form id="signup-form" onsubmit="return verify_account(event);">
+        <div class="form-group">
+          <label for="username">Email / User ID</label>
+          <input type="text" id="username" name="username" placeholder="Enter at least 7 letters" autocomplete="username">
+        </div>
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" placeholder="At least 7 letters, 1 letter, 1 number" autocomplete="new-password">
+        </div>
+        <button type="submit" class="btn btn-primary">Sign up</button>
+        <div id="result" role="status" aria-live="polite"></div>
+        <p id="success-hint" class="text-center mt-1" style="color: var(--text-muted); font-size: 0.9rem; display: none;">Account created. You may now log in using your credentials.</p>
+      </form>
+    </div>
+  </main>
+
+  <script>
+    /**
+     * Skills Test - Account verification.
+     * Uses conditional statements to validate username and password rules.
+     * All possible validation cases are handled; result shown in #result.
+     */
+    function verify_account(event) {
+      event.preventDefault();
+
+      // Get the values entered by the user in the form fields
+      var username = document.getElementById('username').value;
+      var password = document.getElementById('password').value;
+      var resultDiv = document.getElementById('result');
+
+      // Create a list to collect all error messages so we can show
+      // multiple problems at once instead of stopping at the first error
+      var errors = [];
+
+      // ----- USERNAME CHECK: must be at least 7 letters -----
+      if (username.length < 7) {
+        errors.push('❌ Username must be at least 7 letters.');
+      }
+
+      // ----- PASSWORD LENGTH: must be at least 7 letters -----
+      if (password.length < 7) {
+        errors.push('❌ Password must be at least 7 letters.');
+      }
+
+      // ----- PASSWORD LETTER CHECK: must contain at least one letter -----
+      if (!/[a-zA-Z]/.test(password)) {
+        errors.push('❌ Password must contain at least ONE LETTER.');
+      }
+
+      // ----- PASSWORD NUMBER CHECK: must contain at least one number -----
+      if (!/\d/.test(password)) {
+        errors.push('❌ Password must contain at least ONE NUMBER.');
+      }
+
+      // ----- RESULTS: if errors list has items, one or more rules were broken -----
+      var successHint = document.getElementById('success-hint');
+      if (errors.length > 0) {
+        resultDiv.innerHTML = errors.join('<br>');
+        if (successHint) successHint.style.display = 'none';
+      } else {
+        // Every condition has been met; account is valid
+        resultDiv.innerHTML = '🎉 Congratulations! Your account has been successfully created.';
+        if (successHint) successHint.style.display = 'block';
+      }
+
+      return false; // Prevent form from submitting
+    }
+  </script>
+</body>
+</html>

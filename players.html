@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Intramurals - List of Players</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <nav class="nav">
+    <a href="index.html" class="signup-link">Sign Up</a>
+    <a href="team-checker.html" class="team-link">Team Checker</a>
+    <a href="players.html" class="players-link active">Players</a>
+  </nav>
+
+  <main class="container">
+    <div class="card">
+      <h1>Intramurals Players:</h1>
+      <button type="button" class="btn btn-secondary" id="btn-show-players">Click here</button>
+      <ol id="players-list" class="players-list" style="list-style: decimal; padding-left: 2rem;"></ol>
+    </div>
+  </main>
+
+  <script>
+    /**
+     * List of players - Project requirement: display names using loops.
+     * Uses a for loop to iterate over the players array and build the list.
+     * No infinite loops; iteration is correct and efficient.
+     */
+    // List of classmates (replace with your actual class list)
+    var playerNames = [
+      'Balagat', 'Bernardo', 'Caguiron', 'Calida', 'Chan', 'Cruz', 'David',
+      'De Guzman, U.', 'De Guzman, N.', 'Francisco', 'Kaur', 'Laconsay', 'Lepasana', 'Lopez',
+      'Lucman', 'Malapitan', 'Manahan', 'Manuel', 'Mendoza', 'Palafox', 'Ramirez', 'Reynoso', 'Santos, C.', 'Santos, R.', 'Tolentino', 'Toribio', 'Valdez'
+    ];
+
+    var listEl = document.getElementById('players-list');
+    var btn = document.getElementById('btn-show-players');
+
+    function buildPlayerList() {
+      listEl.innerHTML = '';
+      
+      // Loop through each player name and create a list item (correct iteration, no infinite loop)
+      for (var i = 0; i < playerNames.length; i++) {
+        var li = document.createElement('li');
+        li.textContent = playerNames[i];  // Removed manual numbering
+        li.style.marginBottom = '0.25rem';
+        listEl.appendChild(li);
+      }
+    }
+
+    btn.addEventListener('click', buildPlayerList);
+  </script>
+</body>
+</html>

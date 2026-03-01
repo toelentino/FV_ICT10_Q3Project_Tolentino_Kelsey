@@ -1,0 +1,243 @@
+/* ============================================
+   ICT 10 Intramurals - Shared Styles
+   Gradient background, navigation, cards
+   ============================================ */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --nav-pink: #e91e63;
+  --nav-green: #4caf50;
+  --nav-blue: #2196f3;
+  --card-bg: rgba(255, 255, 255, 0.95);
+  --card-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+  --input-border: #e0e0e0;
+  --text-dark: #333;
+  --text-muted: #666;
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  min-height: 100vh;
+  background: linear-gradient(90deg,
+    #ffb3c6 0%,
+    #ffd9a0 25%,
+    #c8e6c9 50%,
+    #b3e5fc 75%,
+    #d1c4e9 100%);
+  background-attachment: fixed;
+  color: var(--text-dark);
+  padding: 1rem;
+}
+
+/* ----- Navigation ----- */
+.nav {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+}
+
+.nav a {
+  display: inline-block;
+  padding: 0.6rem 1.2rem;
+  border-radius: 2rem;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: white;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.nav a:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.nav a.signup-link { background: var(--nav-green); }
+.nav a.team-link   { background: var(--nav-pink); }
+.nav a.players-link { background: var(--nav-blue); }
+
+.nav a.active {
+  outline: 3px solid rgba(255, 255, 255, 0.8);
+  outline-offset: 2px;
+}
+
+/* ----- Main content container ----- */
+.container {
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+.card {
+  background: var(--card-bg);
+  border-radius: 1rem;
+  box-shadow: var(--card-shadow);
+  padding: 2rem;
+  margin-bottom: 1.5rem;
+  backdrop-filter: blur(8px);
+}
+
+.card h1 {
+  text-align: center;
+  margin-bottom: 1.5rem;
+  font-size: 1.75rem;
+  color: var(--text-dark);
+}
+
+/* ----- Form elements ----- */
+.form-group {
+  margin-bottom: 1.25rem;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-weight: 600;
+  color: var(--text-dark);
+}
+
+.form-group input[type="text"],
+.form-group input[type="password"],
+.form-group select {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 2px solid var(--input-border);
+  border-radius: 0.5rem;
+  font-size: 1rem;
+  transition: border-color 0.2s;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  outline: none;
+  border-color: var(--nav-blue);
+}
+
+/* Radio group */
+.radio-group {
+  margin-bottom: 1rem;
+}
+
+.radio-group p {
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+  color: var(--text-dark);
+}
+
+.radio-group label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-right: 1rem;
+  font-weight: normal;
+  cursor: pointer;
+}
+
+.radio-group input[type="radio"] {
+  width: 1.1rem;
+  height: 1.1rem;
+  cursor: pointer;
+}
+
+/* Row of selects (Grade & Section) */
+.select-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+/* ----- Buttons ----- */
+.btn {
+  display: block;
+  width: 100%;
+  padding: 0.9rem 1.5rem;
+  border: none;
+  border-radius: 0.5rem;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  text-align: center;
+}
+
+.btn-primary {
+  background: linear-gradient(90deg, #ff9a9e, #fecfef, #fecfef, #a8edea);
+  color: #333;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+}
+
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+}
+
+.btn-secondary {
+  background: var(--nav-blue);
+  color: white;
+  margin-top: 1rem;
+}
+
+.btn-secondary:hover {
+  background: #1976d2;
+  transform: translateY(-1px);
+}
+
+/* ----- Result area ----- */
+#result {
+  margin-top: 1.5rem;
+  padding: 1rem;
+  border-radius: 0.5rem;
+  min-height: 2.5rem;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+#result:not(:empty) {
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid var(--input-border);
+}
+
+/* ----- Team display (Team Checker page) ----- */
+.team-display {
+  text-align: center;
+  margin-top: 1.5rem;
+}
+
+.team-display .team-name {
+  font-size: 1.5rem;
+  font-weight: 800;
+  margin-top: 0.5rem;
+  letter-spacing: 0.05em;
+}
+
+.team-logo {
+  font-size: 5rem;
+  margin: 0.5rem 0;
+  line-height: 1;
+}
+
+/* ----- Players list ----- */
+.players-list {
+  list-style: none;
+  margin-top: 1rem;
+  text-align: left;
+}
+
+.players-list li {
+  padding: 0.5rem 1rem;
+  margin-bottom: 0.25rem;
+  background: rgba(255, 255, 255, 0.7);
+  border-radius: 0.4rem;
+  border-left: 4px solid var(--nav-blue);
+}
+
+/* ----- Utility ----- */
+.text-center { text-align: center; }
+.mt-1 { margin-top: 1rem; }
